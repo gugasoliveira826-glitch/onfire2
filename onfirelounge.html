@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar e Lounge Rio de Janeiro</title>
+  <meta name="description" content="O melhor bar e lounge do Rio de Janeiro. Drinks flamantes, petiscos, hambúrgueres artesanais e ambiente único. Reserve sua mesa na On Fire Lounge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Cinzel:wght@400;700&family=Anton&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #000000;
+      --bg-card: #0a0a0a;
+      --bg-card-hover: #141414;
+      --red-dark: #b22222;
+      --red-mid: #dc143c;
+      --orange: #ff6b00;
+      --gold: #FFFFFF;
+      --yellow-bright: #FFFFFF;
+      --cream: #FFFFFF;
+      --cream-muted: #e8e8e8;
+      --gray: #999999;
+      --gray-dark: #555555;
+      --border: #1f1f1f;
+      --border-light: #2a2a2a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 3px; }
+
+    .font-display { font-family: 'Anton', 'Bebas Neue', sans-serif; letter-spacing: 0.02em; font-weight: 400; }
+    .font-serif { font-family: 'Cinzel', serif; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--yellow-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 100px 0; }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #FFFFFF, #CCCCCC);
+      color: #000000;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 24px rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #FFFFFF, #AAAAAA);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255, 255, 255, 0.3); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      border: 1px solid var(--cream);
+      color: var(--cream);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      background: transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      background: #25D366;
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4); }
+
+    .logo-placeholder {
+      width: 180px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .logo-placeholder:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--cream);
+    }
+    .logo-placeholder img {
+      max-width: 100%;
+      max-height: 100%;
+      display: none;
+    }
+    .logo-placeholder.has-logo {
+      background: transparent;
+      border: none;
+      width: auto;
+      height: auto;
+    }
+    .logo-placeholder.has-logo span { display: none; }
+    .logo-placeholder.has-logo img { display: block; }
+
+    /* ─── MENU ITEM IMAGE PLACEHOLDER ─── */
+    .menu-item-img-area {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--bg-card), #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .menu-item-img-area::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,8,6,0.7) 100%);
+      pointer-events: none;
+    }
+    .menu-item-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-dark);
+      transition: all 0.3s ease;
+    }
+    .menu-item-img-placeholder span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .menu-item-img-area:hover .menu-item-img-placeholder {
+      color: var(--orange);
+    }
+    .menu-item-img-area img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .menu-item-img-area.has-image .menu-item-img-placeholder { display: none; }
+    .menu-item-img-num {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      z-index: 2;
+    }
+    .menu-item-img-upload {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(13, 8, 6, 0.8);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.7rem;
+      color: var(--gray);
+      font-family: 'DM Sans', sans-serif;
+      z-index: 2;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .menu-item-img-upload:hover {
+      background: rgba(232, 93, 4, 0.2);
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+    .menu-item-img-area input[type="file"] { display: none; }
+
+    /* ─── HERO IMAGE UPLOAD ─── */
+    .hero-glass-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 8, 6, 0.4);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    .hero-glass-placeholder:hover {
+      background: rgba(232, 93, 4, 0.1);
+    }
+    .hero-glass-placeholder span { position: relative; z-index: 1; }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.4s ease;
+    }
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid transparent;
+      background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 100%);
+      padding: 14px 0;
+    }
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .logo-placeholder { order: -1; }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      display: none;
+    }
+    .logo-placeholder + .logo { display: block; }
+    .logo .fire { color: var(--cream); }
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      color: var(--cream-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: color 0.3s ease;
+    }
+    nav a:hover { color: var(--cream); }
+    .nav-cta {
+      padding: 10px 24px !important;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem !important;
+      letter-spacing: 0.1em;
+      background: #25D366 !important;
+      color: white !important;
+      border-radius: 4px;
+    }
+    .nav-cta:hover {
+      background: #20bd5a !important;
+      transform: translateY(-2px);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 255, 255, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 70% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, #0a0a0a 100%);
+    }
+    #embers-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero-text .eyebrow { margin-bottom: 20px; }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: 0.92;
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      color: var(--gold);
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    .hero-desc {
+      color: var(--cream-muted);
+      font-size: 1.05rem;
+      max-width: 440px;
+      margin-bottom: 44px;
+      line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Hero info chips */
+    .hero-chips {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(232, 93, 4, 0.1);
+      border: 1px solid rgba(232, 93, 4, 0.3);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+      letter-spacing: 0.05em;
+    }
+    .hero-chip .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-glass-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(107, 26, 26, 0.4), rgba(13, 8, 6, 0.8));
+      border: 1px solid rgba(232, 93, 4, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(232, 93, 4, 0.08);
+    }
+    .hero-glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(244, 140, 6, 0.15), transparent 60%),
+        radial-gradient(circle at 80% 90%, rgba(232, 93, 4, 0.1), transparent 50%);
+    }
+    .hero-glass-content { position: relative; z-index: 1; }
+    .hero-glass-card .drink-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+    }
+    .hero-glass-card .drink-tag {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 4px;
+    }
+    .hero-glass-card .price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--orange);
+      margin-top: 12px;
+    }
+    .hero-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .price-old {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--orange);
+    }
+    .price-new {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      color: var(--yellow-bright);
+      font-weight: 400;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .promo-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #FFFFFF, #CCCCCC);
+      color: #000;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      border-radius: 4px;
+      animation: pulse-promo 2s ease-in-out infinite;
+    }
+    @keyframes pulse-promo {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
+      50% { box-shadow: 0 0 20px 4px rgba(255, 255, 255, 0); }
+    }
+    .hero-glass-card .fire-icon {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-size: 2.5rem;
+      z-index: 1;
+    }
+    .hero-badge {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      background: linear-gradient(135deg, #FFFFFF, #CCCCCC);
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+      z-index: 2;
+    }
+    .hero-badge .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      display: block;
+      color: #000;
+    }
+    .hero-badge .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--cream), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── EXPERIÊNCIA ─── */
+    .experiencia { background: var(--bg); }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .exp-card {
+      background: var(--bg-card);
+      padding: 48px 32px;
+      border-top: 3px solid transparent;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cream), #888888);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-card:hover { background: var(--bg-card-hover); }
+    .exp-icon { font-size: 2.6rem; margin-bottom: 20px; display: block; }
+    .exp-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      color: var(--cream);
+    }
+    .exp-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .exp-card-img {
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(135deg, var(--bg-card), #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      margin: -48px -32px 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .exp-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7) 100%);
+      pointer-events: none;
+    }
+    .exp-card-img:hover { background: linear-gradient(135deg, #141414, #222); }
+    .exp-card-img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      transition: all 0.3s ease;
+      z-index: 1;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .exp-card-img:hover .exp-card-img-placeholder { color: var(--orange); }
+    .exp-card-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .exp-card-img.has-image .exp-card-img-placeholder { display: none; }
+    .exp-card-img input[type="file"] { display: none; }
+    .exp-card-img-upload {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.65rem;
+      color: var(--orange);
+      font-family: 'DM Sans', sans-serif;
+      z-index: 2;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .exp-card-img-upload:hover {
+      background: rgba(232, 93, 4, 0.2);
+      color: white;
+    }
+
+    /* ─── CARDÁPIO ─── */
+    .cardapio {
+      background: linear-gradient(180deg, var(--bg) 0%, #050505 100%);
+      position: relative;
+    }
+    .cardapio::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(180deg, rgba(232, 93, 4, 0.08) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header .eyebrow { margin-bottom: 16px; display: block; }
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .section-header p {
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ─── MENU TABS ─── */
+    .menu-tabs {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .menu-tab {
+      padding: 10px 24px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: var(--gray);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .menu-tab:hover { color: var(--cream); }
+    .menu-tab.active {
+      background: linear-gradient(135deg, var(--orange), var(--red-dark));
+      color: var(--cream);
+      box-shadow: 0 2px 12px rgba(232, 93, 4, 0.3);
+    }
+
+    /* ─── MENU PANELS ─── */
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-category-label {
+      font-family: 'Anton', 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: none;
+      text-transform: uppercase;
+      font-weight: 400;
+      position: relative;
+    }
+    .menu-category-label::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow-bright) 50%, transparent);
+    }
+    .menu-category-label + .menu-grid-2 {
+      margin-top: 0;
+    }
+
+    .menu-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-bottom: 40px;
+    }
+    .menu-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .menu-item {
+      background: rgba(10, 10, 10, 0.6);
+      border: 1px solid rgba(255, 107, 0, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .menu-item:hover {
+      border-color: rgba(232, 93, 4, 0.35);
+      background: rgba(15, 15, 15, 0.9);
+      transform: translateY(-2px);
+    }
+    .menu-item-header {
+      padding: 20px 20px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .menu-item-header h3 {
+      font-family: 'Anton', 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      line-height: 1.2;
+      font-weight: 400;
+    }
+    .menu-item-price {
+      font-family: 'Anton', 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      color: var(--yellow-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 400;
+    }
+    .menu-item-body {
+      padding: 8px 20px 20px;
+    }
+    .menu-item-body p {
+      color: var(--gray);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .menu-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 20px;
+    }
+
+    /* Special highlighted item */
+    .menu-item-highlight {
+      background: linear-gradient(135deg, rgba(107, 26, 26, 0.3), rgba(26, 14, 10, 0.6));
+      border-color: rgba(232, 93, 4, 0.25);
+      position: relative;
+    }
+    .menu-item-highlight::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+    }
+    .highlight-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--orange);
+      color: var(--bg);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .menu-ctas {
+      text-align: center;
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── AMBIENTE ─── */
+    .ambiente {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .ambiente-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+    .ambiente-img {
+      background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+    .ambiente-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 40%, rgba(244, 140, 6, 0.2), transparent 60%);
+    }
+    .ambiente-img span { position: relative; z-index: 1; }
+    .ambiente-content {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg-card);
+    }
+    .ambiente-content .eyebrow { margin-bottom: 16px; display: block; }
+    .ambiente-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .ambiente-content p {
+      color: var(--cream-muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .ambiente-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .ambiente-feat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--cream-muted);
+    }
+    .ambiente-feat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* ─── RESERVAS ─── */
+    .reservas {
+      background: linear-gradient(180deg, #0a0a0a, var(--bg));
+      position: relative;
+    }
+    .reservas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255, 255, 255, 0.03), transparent);
+      pointer-events: none;
+    }
+    .reservas-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .reservas-info .eyebrow { margin-bottom: 16px; display: block; }
+    .reservas-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .reservas-info > p {
+      color: var(--cream-muted);
+      margin-bottom: 36px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .reservas-contacts { display: flex; flex-direction: column; gap: 20px; }
+    .reservas-contact { display: flex; align-items: center; gap: 16px; }
+    .reservas-contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(232, 93, 4, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .reservas-contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      margin-bottom: 2px;
+    }
+    .reservas-contact-value {
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+    .reservas-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+    }
+    .reservas-form h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .reservas-form .subtitle {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 36px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-of-type { margin-bottom: 0; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cream-muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(13, 8, 6, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+      outline: none;
+      appearance: none;
+    }
+    .form-group input::placeholder { color: var(--gray-dark); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--orange); }
+    .form-group select option { background: var(--bg); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-submit { margin-top: 24px; width: 100%; padding: 16px; font-size: 1.1rem; }
+    .form-note { text-align: center; margin-top: 16px; font-size: 0.78rem; color: var(--gray); }
+
+    /* ─── DEPOIMENTOS ─── */
+    .depoimentos { background: var(--bg); padding-bottom: 80px; }
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .depoimento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .depoimento-card:hover { border-color: rgba(232, 93, 4, 0.3); }
+    .depoimento-quote {
+      font-size: 3rem;
+      color: var(--orange);
+      font-family: 'Cinzel', serif;
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+    .depoimento-text {
+      color: var(--cream-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .depoimento-author { display: flex; align-items: center; gap: 12px; }
+    .depoimento-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #333333, #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+    .depoimento-name { font-weight: 600; font-size: 0.95rem; color: var(--cream); }
+    .depoimento-role { font-size: 0.78rem; color: var(--gray); }
+    .depoimento-stars {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      color: var(--cream);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, #1a1a1a, var(--bg));
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.05), transparent);
+    }
+    .cta-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .cta-banner p {
+      color: var(--cream-muted);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .cta-banner-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* ─── INSTAGRAM ─── */
+    .instagram {
+      background: linear-gradient(180deg, var(--bg), #0A0504);
+      padding: 80px 0;
+      border-top: none;
+      text-align: center;
+      position: relative;
+    }
+    .instagram::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange) 50%, transparent);
+    }
+    .instagram h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .instagram p { color: var(--gray); margin-bottom: 36px; }
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #E1306C, #F77737, #FCAF45);
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(225, 48, 108, 0.3);
+    }
+    .insta-link:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(225, 48, 108, 0.45); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: none;
+      padding: 60px 0 32px;
+      position: relative;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange) 50%, transparent);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 1.6rem; margin-bottom: 16px; display: inline-block; }
+    .footer-brand p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; max-width: 300px; }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: none;
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+    }
+    .footer-bottom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2) 50%, transparent);
+    }
+    .footer-bottom p { color: var(--gray); font-size: 0.82rem; }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .footer-socials a:hover { border-color: var(--cream); background: rgba(255, 255, 255, 0.1); }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mobile-toggle span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: all 0.3s ease; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .hero-desc { max-width: 100%; }
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ambiente-grid { grid-template-columns: 1fr; }
+      .ambiente-img { min-height: 280px; }
+      .ambiente-content { padding: 48px 32px; }
+      .reservas-wrapper { grid-template-columns: 1fr; gap: 48px; }
+      .depoimentos-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .mobile-toggle { display: flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .menu-grid-3, .menu-grid-2 { grid-template-columns: 1fr; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+      .reservas-form { padding: 32px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .ambiente-features { grid-template-columns: 1fr; }
+      .menu-tabs { gap: 2px; padding: 4px; }
+      .menu-tab { padding: 8px 16px; font-size: 0.9rem; }
+    }
+
+    .nav-open nav {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 8, 6, 0.98);
+      backdrop-filter: blur(20px);
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      z-index: 999;
+    }
+    .nav-open nav a { font-size: 1.4rem; color: var(--cream); }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SUCCESS MESSAGE ─── */
+    .form-success { display: none; text-align: center; padding: 40px 20px; }
+    .form-success.show { display: block; }
+    .form-success .success-icon { font-size: 4rem; margin-bottom: 16px; }
+    .form-success h4 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 8px; color: var(--gold); }
+    .form-success p { color: var(--gray); }
+
+    /* ─── FLOATING WHATSAPP ─── */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5); }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/5521966203284" target="_blank" class="float-wa" aria-label="WhatsApp">&#128172;</a>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container">
+      <div class="header-logo-area">
+        <!-- SUBSTITUA O CAMINHO ABAIXO PELA SUA LOGO -->
+        <!-- Exemplo: <img src="logo-onfire.png" alt="On Fire Lounge"> -->
+        <img src="logo.jpg" alt="On Fire Lounge" style="height: 70px; width: auto;">
+        <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="handleLogoUpload(this)">
+        <a href="#" class="logo">On <span class="fire">Fire</span> Lounge</a>
+      </div>
+      <nav id="main-nav">
+        <a href="#experiencia">Experiência</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#ambiente">Ambiente</a>
+        <a href="https://wa.me/5521966203284?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20On%20Fire%20Lounge.">Reservas</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <canvas id="embers-canvas"></canvas>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="eyebrow reveal">Bar & Lounge no Rio de Janeiro</span>
+        <h1 class="hero-title font-display reveal" style="transition-delay:0.1s">
+          Drinks, Combos<br>&amp; <span class="text-gradient">Sessões</span>
+        </h1>
+        <p class="hero-subtitle font-serif reveal" style="transition-delay:0.2s">
+          O melhor lounge e bar do RJ, tudo que sua sessão necessita em um só lugar
+        </p>
+        <p class="hero-desc reveal" style="transition-delay:0.3s">
+          Drinks autorais, combos imbatíveis e sessões de tabaco com música ao vivo. O point do Rio onde a noite começa e ninguém quer ir embora.
+        </p>
+        <div class="hero-chips reveal" style="transition-delay:0.35s">
+          <span class="hero-chip"><span class="chip-dot"></span>Drinks da Casa</span>
+          <span class="hero-chip"><span class="chip-dot"></span>Combos Imbatíveis</span>
+          <span class="hero-chip"><span class="chip-dot"></span>Sessões de Tabaco</span>
+          <span class="hero-chip"><span class="chip-dot"></span>Música ao Vivo</span>
+          <span class="hero-chip"><span class="chip-dot"></span>Cachambi, Rio</span>
+        </div>
+        <div class="hero-ctas reveal" style="transition-delay:0.4s">
+          <a href="https://wa.me/5521966203284?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20On%20Fire%20Lounge." target="_blank" class="btn-whatsapp"><span>Reservar Lounge</span></a>
+          <a href="#cardapio" class="btn-outline">Ver Cardápio</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" style="transition-delay:0.3s">
+        <div class="hero-badge">
+          <span class="num">TOP 1</span>
+          <span class="label">mais pedido</span>
+        </div>
+        <!-- CLIQUE PARA ADICIONAR FOTO DO HERO -->
+        <div class="hero-glass-card" id="hero-img-area" onclick="document.getElementById('hero-img-input').click()" style="cursor: pointer;">
+          <input type="file" id="hero-img-input" accept="image/*" style="display:none" onchange="handleHeroImage(this)">
+          <div class="hero-glass-placeholder" id="hero-placeholder">
+            
+            <
+          </div>
+          <div class="hero-glass-img">
+  <img id="hero-display-img" src="befeater.jpg" alt="Beefeater Combo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+  <div class="hero-glass-content" id="hero-content">
+    <div class="drink-tag" style="color: var(--yellow-bright); font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;">Combo da Casa</div>
+    <div class="drink-name">Beefeater + 5 Red Bull</div>
+    <div class="drink-tag">O combo mais pedido da casa</div>
+    <div class="hero-prices">
+      <span class="price-old">R$ 380</span>
+      <span class="price-new">R$ 327</span>
+    </div>
+    <div class="promo-tag">PROMOÇÃO</div>
+  </div>
+  
+</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Role</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section class="experiencia" id="experiencia">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">O que nos define</span>
+        <h2 class="font-display">A Essência da <span class="text-gradient">On Fire</span></h2>
+        <p>Drinks que viram conversa, combos que viram noite, sessões que viram história.</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card reveal">
+          <div class="exp-card-img" onclick="document.getElementById('upload-exp-drinks').click()">
+            <input type="file" id="upload-exp-drinks" accept="image/*" onchange="handleExpImage(this, 'exp-drinks')">
+            <div class="exp-card-img-placeholder">
+              <img src="drink.jpg" alt="Drinks Autorais" style="width: 100%; height: 140px; object-fit: cover;">
+            </div>
+            <img id="img-exp-drinks" src="" alt="">
+            
+          </div>
+                    <h3>Drinks Autorais</h3>
+          <p>Drinks da casa preparados com técnica e sabor. Flor em Chamas, Rubi Tropical, Clericot e mais — criados para surpreender.</p>
+        </div>
+        <div class="exp-card reveal" style="transition-delay:0.1s">
+          <div class="exp-card-img" onclick="document.getElementById('upload-exp-combos').click()">
+            <input type="file" id="upload-exp-combos" accept="image/*" onchange="handleExpImage(this, 'exp-combos')">
+            <div class="exp-card-img-placeholder">
+              Adicionar foto
+            </div>
+            <img id="img-exp-combos" src="" alt="">
+           <img src="combo.jpg" alt="Drinks Autorais" style="width: 100%; height: 140px; object-fit: cover;">
+          </div>
+                    <h3>Combos Poderosos</h3>
+          <p>Vodka, whisky e gin com 5 Red Bull. Preço justo, garrafa cheia e a noite garantida.</p>
+        </div>
+        <div class="exp-card reveal" style="transition-delay:0.2s">
+          <div class="exp-card-img" onclick="document.getElementById('upload-exp-tabaco').click()">
+            <input type="file" id="upload-exp-tabaco" accept="image/*" onchange="handleExpImage(this, 'exp-tabaco')">
+            <div class="exp-card-img-placeholder">
+              Adicionar foto
+            </div>
+            <img id="img-exp-tabaco" src="" alt="">
+            <img src="sessao.jpg" alt="Drinks Autorais" style="width: 100%; height: 140px; object-fit: cover;">
+          </div>
+                    <h3>Sessões de Tabaco</h3>
+          <p>Adalya, Zomo, Ziggy, Tangiers e mais. Sessões de R$50 a R$80 com música e ambiente perfeitos.</p>
+        </div>
+        <div class="exp-card reveal" style="transition-delay:0.3s">
+          <div class="exp-card-img" onclick="document.getElementById('upload-exp-musica').click()">
+            <input type="file" id="upload-exp-musica" accept="image/*" onchange="handleExpImage(this, 'exp-musica')">
+            <div class="exp-card-img-placeholder">
+              Adicionar foto
+            </div>
+            <img id="img-exp-musica" src="" alt="">
+            <img src="lounge.jpg" alt="Drinks Autorais" style="width: 100%; height: 140px; object-fit: cover;">
+          </div>
+                    <h3>Lounge</h3>
+          <p>O espaço perfeito para relaxar. Sofás confortáveis, ambiente climatizado e a melhor vista de Cachambi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section class="cardapio" id="cardapio">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Cardápio</span>
+        <h2 class="font-display">Drinks &amp; Combos <span class="text-gradient">Imbatíveis</span></h2>
+        <p>Os drinks que viralizaram, os combos que lotaram, as sessões que viraram rotina. Tudo num só lugar.</p>
+      </div>
+
+      <!-- MENU TABS -->
+      <div class="menu-tabs reveal" id="menu-tabs">
+        <button class="menu-tab active" data-tab="drinks">Drinks da Casa</button>
+        <button class="menu-tab" data-tab="combos">Combos</button>
+        <button class="menu-tab" data-tab="tabaco">Tabaco &amp; Sessões</button>
+        <button class="menu-tab" data-tab="bebidas">Bebidas</button>
+        <button class="menu-tab" data-tab="petiscos">Pra Beliscar</button>
+      </div>
+
+      <!-- ── PRA BELISCAR ── -->
+      <div class="menu-panel" id="panel-petiscos">
+        <p class="menu-category-label">Pra Beliscar</p>
+        <div class="menu-grid-3">
+          <div class="menu-item menu-item-highlight" data-item="batata-fire">
+            <span class="highlight-badge">Queridinho</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-batata-fire').click()">
+              <input type="file" id="upload-batata-fire" accept="image/*" onchange="handleItemImage(this, 'batata-fire')">
+              <span class="menu-item-img-num">01</span>
+              <div class="menu-item-img-placeholder">
+                &#127837;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-batata-fire" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Batata Frita On Fire</h3>
+              <span class="menu-item-price">R$ 64,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Porção de aproximadamente 600g de batata frita super crocante, banhada em molho de cheddar e uma farofa de bacon super crocante.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight" data-item="batata-especial">
+            <span class="highlight-badge">Mais Vendido</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-batata-especial').click()">
+              <input type="file" id="upload-batata-especial" accept="image/*" onchange="handleItemImage(this, 'batata-especial')">
+              <span class="menu-item-img-num">02</span>
+              <div class="menu-item-img-placeholder">
+                &#127837;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-batata-especial" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Batata Frita Especial</h3>
+              <span class="menu-item-price">R$ 60,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aproximadamente 600g de batata frita cobertos por carne seca desfiada ao catupiry, finalizada com muçarela gratinada.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="picanha-onfire">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-picanha-onfire').click()">
+              <input type="file" id="upload-picanha-onfire" accept="image/*" onchange="handleItemImage(this, 'picanha-onfire')">
+              <span class="menu-item-img-num">03</span>
+              <div class="menu-item-img-placeholder">
+                &#129385;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-picanha-onfire" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Picanha Gratinada On Fire</h3>
+              <span class="menu-item-price">R$ 153,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Fatia por fatia de picanha suculenta, servida no ponto da brasa com uma cobertura absurda de catupiry e muçarela gratinada.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="batata-costela">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-batata-costela').click()">
+              <input type="file" id="upload-batata-costela" accept="image/*" onchange="handleItemImage(this, 'batata-costela')">
+              <span class="menu-item-img-num">04</span>
+              <div class="menu-item-img-placeholder">
+                &#127837;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-batata-costela" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Batata Frita com Costela</h3>
+              <span class="menu-item-price">R$ 76,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aproximadamente 600g de batata frita cobertos por costela desfiada ao barbecue, finalizada com um belo xadrez de catupiry.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="frango-passarinho">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-frango-passarinho').click()">
+              <input type="file" id="upload-frango-passarinho" accept="image/*" onchange="handleItemImage(this, 'frango-passarinho')">
+              <span class="menu-item-img-num">05</span>
+              <div class="menu-item-img-placeholder">
+                &#127839;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-frango-passarinho" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Frango a Passarinho</h3>
+              <span class="menu-item-price">R$ 59,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Porção de aproximadamente 600g de frango a passarinho totalmente desossado, acompanha molho Lemos pepper da casa.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="churrasco-misto">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-churrasco-misto').click()">
+              <input type="file" id="upload-churrasco-misto" accept="image/*" onchange="handleItemImage(this, 'churrasco-misto')">
+              <span class="menu-item-img-num">06</span>
+              <div class="menu-item-img-placeholder">
+                &#129385;
+                <span>Adicionar foto</span>
+              </div>
+              <img id="img-churrasco-misto" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Churrasco Misto</h3>
+              <span class="menu-item-price">R$ 130,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Contra filé ou bife ancho, linguiça toscana, frango grelhado, panceta suína, farofa e molho à campanha. Aproximadamente 600g.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="batata-camarao">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-batata-camarao').click()">
+              <input type="file" id="upload-batata-camarao" accept="image/*" onchange="handleItemImage(this, 'batata-camarao')">
+              <span class="menu-item-img-num">07</span>
+              <div class="menu-item-img-placeholder">&#129424;<span>Adicionar foto</span></div>
+              <img id="img-batata-camarao" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Batata Frita com Camarão</h3>
+              <span class="menu-item-price">R$ 76,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aproximadamente 600g de batata frita cobertos por camarão ao catupiry.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="picanha-fire">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-picanha-fire').click()">
+              <input type="file" id="upload-picanha-fire" accept="image/*" onchange="handleItemImage(this, 'picanha-fire')">
+              <span class="menu-item-img-num">08</span>
+              <div class="menu-item-img-placeholder">&#129385;<span>Adicionar foto</span></div>
+              <img id="img-picanha-fire" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Picanha On Fire</h3>
+              <span class="menu-item-price">R$ 142,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aproximadamente 600g de picanha fatiada e fritas mergulhadas no nosso delicioso molho de queijo.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="tabua-suprema">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-tabua-suprema').click()">
+              <input type="file" id="upload-tabua-suprema" accept="image/*" onchange="handleItemImage(this, 'tabua-suprema')">
+              <span class="menu-item-img-num">09</span>
+              <div class="menu-item-img-placeholder">&#129385;<span>Adicionar foto</span></div>
+              <img id="img-tabua-suprema" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Tábua Suprema</h3>
+              <span class="menu-item-price">R$ 120,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Uma combinação irresistível para os amantes de um bom churrasco! 250g de picanha, 200g de provolone derretido e 300g de batatas fritas crocantes.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="tabua-arrocha">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-tabua-arrocha').click()">
+              <input type="file" id="upload-tabua-arrocha" accept="image/*" onchange="handleItemImage(this, 'tabua-arrocha')">
+              <span class="menu-item-img-num">10</span>
+              <div class="menu-item-img-placeholder">&#127837;<span>Adicionar foto</span></div>
+              <img id="img-tabua-arrocha" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Tábua do Arrocha</h3>
+              <span class="menu-item-price">R$ 109,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>500g de aipim macio e dourado, 200g de queijo coalho grelhado na perfeição e 500g de frango à passarinho crocante e bem temperado.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="tabua-frios">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-tabua-frios').click()">
+              <input type="file" id="upload-tabua-frios" accept="image/*" onchange="handleItemImage(this, 'tabua-frios')">
+              <span class="menu-item-img-num">11</span>
+              <div class="menu-item-img-placeholder">&#127789;<span>Adicionar foto</span></div>
+              <img id="img-tabua-frios" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Tábua de Frios</h3>
+              <span class="menu-item-price">R$ 65,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Azeitona, ovo de codorna, salame, queijo, presunto, amendoim, torradas e molho rosé.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="camarao-paulista">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-camarao-paulista').click()">
+              <input type="file" id="upload-camarao-paulista" accept="image/*" onchange="handleItemImage(this, 'camarao-paulista')">
+              <span class="menu-item-img-num">12</span>
+              <div class="menu-item-img-placeholder">&#129424;<span>Adicionar foto</span></div>
+              <img id="img-camarao-paulista" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Camarão Paulista</h3>
+              <span class="menu-item-price">R$ 109,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aproximadamente 500g de camarão ao alho e óleo.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Pastéis</p>
+        <div class="menu-grid-3">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Carne</h3>
+              <span class="menu-item-price">R$ 9,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pastel artesanal frito na hora com recheio generoso de carne moída temperada.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Queijo</h3>
+              <span class="menu-item-price">R$ 9,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Queijo derretido por dentro, massa crocante por fora. Simples e irresistível.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel Queijo com Presunto</h3>
+              <span class="menu-item-price">R$ 9,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>A combinação clássica de queijo e presunto em um pastel frito na hora.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Carne Seca com Catupiry</h3>
+              <span class="menu-item-price">R$ 10,89</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Carne seca desfiada com catupiry. Um sabor nordestino que derrete na boca.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Frango com Catupiry</h3>
+              <span class="menu-item-price">R$ 10,89</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Frango desfiado temperado com catupiry. Cremoso e saboroso.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Camarão, Alho Poró e Catupiry</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>O mais sofisticado dos pastéis. Camarão, alho poró e catupiry em harmonia perfeita.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel Doce de Leite</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Doce de leite cremoso dentro de uma massa crocante. Para finalizar com chave de ouro.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Chocolate</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chocolate derretido que escorre a cada mordida. O favorito dos apreciadores de doce.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel de Chocolate com Morango</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chocolate e morango frescos. Uma combinação elegante em pastel.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pastel Romeu e Julieta</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Queijo com goiabada. A combinação brasileira que nunca falha.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Acompanhamentos Extras</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Batata Frita P</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Porção individual de batata frita crocante.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Cebola Empanada</h3>
+              <span class="menu-item-price">R$ 13,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Cebola empanada frita, perfeita como acompanhamento ou petisco.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HAMBÚRGUERES ── -->
+      <div class="menu-panel" id="panel-hamburguer">
+        <p class="menu-category-label">Hambúrgueres Artesanais</p>
+        <div class="menu-grid-3">
+          <div class="menu-item menu-item-highlight" data-item="magic-burguer">
+            <span class="highlight-badge">Assinatura</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-magic-burguer').click()">
+              <input type="file" id="upload-magic-burguer" accept="image/*" onchange="handleItemImage(this, 'magic-burguer')">
+              <span class="menu-item-img-num">01</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-magic-burguer" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Magic Burguer</h3>
+              <span class="menu-item-price">R$ 45,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de bacon, 2 blend 150g, queijo cheddar, bacon fatiado, barbecue, maionese de alho.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight" data-item="catupiry-grill">
+            <span class="highlight-badge">Queridinho</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-catupiry-grill').click()">
+              <input type="file" id="upload-catupiry-grill" accept="image/*" onchange="handleItemImage(this, 'catupiry-grill')">
+              <span class="menu-item-img-num">02</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-catupiry-grill" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Catupiry Grill On Fire</h3>
+              <span class="menu-item-price">R$ 41,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Blend bovino 150g, queijo cheddar fatiado, catupiry original, bacon fatiado e vinagrete seco.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="chicken-burguer">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-chicken-burguer').click()">
+              <input type="file" id="upload-chicken-burguer" accept="image/*" onchange="handleItemImage(this, 'chicken-burguer')">
+              <span class="menu-item-img-num">03</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-chicken-burguer" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Chicken Burguer</h3>
+              <span class="menu-item-price">R$ 28,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de brioche, frango empanado, salada, maionese de alho e bacon.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="nay-burguer">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-nay-burguer').click()">
+              <input type="file" id="upload-nay-burguer" accept="image/*" onchange="handleItemImage(this, 'nay-burguer')">
+              <span class="menu-item-img-num">04</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-nay-burguer" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Nay Burguer</h3>
+              <span class="menu-item-price">R$ 38,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de bacon, blend bovino 150g, provolone e geleia de pimenta.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="ziggy-burguer">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-ziggy-burguer').click()">
+              <input type="file" id="upload-ziggy-burguer" accept="image/*" onchange="handleItemImage(this, 'ziggy-burguer')">
+              <span class="menu-item-img-num">05</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-ziggy-burguer" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Ziggy Burguer</h3>
+              <span class="menu-item-price">R$ 33,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de parmesão, blend bovino 150g, cheddar fatiado, molho de cheddar e cebola empanada.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="zomo-burguer">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-zomo-burguer').click()">
+              <input type="file" id="upload-zomo-burguer" accept="image/*" onchange="handleItemImage(this, 'zomo-burguer')">
+              <span class="menu-item-img-num">06</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-zomo-burguer" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Zomo Burguer</h3>
+              <span class="menu-item-price">R$ 35,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão australiano, blend bovino 150g, cheddar fatiado, cebola caramelizada, farofa de bacon e maionese de alho.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="7belo-smash">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-7belo-smash').click()">
+              <input type="file" id="upload-7belo-smash" accept="image/*" onchange="handleItemImage(this, '7belo-smash')">
+              <span class="menu-item-img-num">07</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-7belo-smash" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>7Belo Smash</h3>
+              <span class="menu-item-price">R$ 37,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de brioche, 4 smashs 90g cada, cheddar fatiado e molho de cheddar.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="love66-smash">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-love66-smash').click()">
+              <input type="file" id="upload-love66-smash" accept="image/*" onchange="handleItemImage(this, 'love66-smash')">
+              <span class="menu-item-img-num">08</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-love66-smash" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Love 66 Smash</h3>
+              <span class="menu-item-price">R$ 31,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de brioche, 2 smashs 90g cada, cheddar fatiado, bacon fatiado e maionese de alho.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="drops-smash">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-drops-smash').click()">
+              <input type="file" id="upload-drops-smash" accept="image/*" onchange="handleItemImage(this, 'drops-smash')">
+              <span class="menu-item-img-num">09</span>
+              <div class="menu-item-img-placeholder">&#127828;<span>Adicionar foto</span></div>
+              <img id="img-drops-smash" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Drops Smash</h3>
+              <span class="menu-item-price">R$ 29,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pão de brioche, 2 smashs 90g cada, molho de cheddar e farofa de bacon.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Chapa</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Grill</h3>
+              <span class="menu-item-price">R$ 120,99</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Alcatra, frango, linguiça, queijo coalho e vinagrete. Para compartilhar entre amigos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BEBIDAS & DOSES ── -->
+      <div class="menu-panel" id="panel-bebidas">
+        <p class="menu-category-label">Bebidas &amp; Sucos</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Refrigerante Lata</h3>
+              <span class="menu-item-price">R$ 8</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Coca Cola, Coca Cola Zero, Guaraná Antarctica, Guaraná Zero, Fanta Uva, Fanta Laranja ou Sprite.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Red Bull</h3>
+              <span class="menu-item-price">R$ 14</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Tradicional, Zero, Sugarfree, Melancia, Tropical, Pomelo, Frutas Vermelhas, Maracujá e Melão, Morango e Pêssego.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Suco de Lata</h3>
+              <span class="menu-item-price">R$ 7</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Pink lemonade e Red Mint.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Água Mineral com Gás</h3>
+              <span class="menu-item-price">R$ 7</span>
+            </div>
+            <div class="menu-item-body">
+              <p>550ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Água Mineral sem Gás</h3>
+              <span class="menu-item-price">R$ 6</span>
+            </div>
+            <div class="menu-item-body">
+              <p>550ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Gelo de Coco</h3>
+              <span class="menu-item-price">R$ 8</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Gelo de coco natural, perfeito para acompanhar drinks.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Água Tônica</h3>
+              <span class="menu-item-price">R$ 8</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Tônica de alta qualidade.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Schweppes Citrus</h3>
+              <span class="menu-item-price">R$ 8</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Tônica citrus premium.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>H2O</h3>
+              <span class="menu-item-price">R$ 5</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Limão e morango.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ice Tea</h3>
+              <span class="menu-item-price">R$ 9</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Refrescante chá gelado.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Guaravita</h3>
+              <span class="menu-item-price">R$ 17</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Suco de guaraná natural.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Chopp &amp; Cervejas</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Garotinho (Chopp)</h3>
+              <span class="menu-item-price">R$ 8</span>
+            </div>
+            <div class="menu-item-body">
+              <p>220ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Canecão (Chopp)</h3>
+              <span class="menu-item-price">R$ 14</span>
+            </div>
+            <div class="menu-item-body">
+              <p>360ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Caneca (Chopp)</h3>
+              <span class="menu-item-price">R$ 17</span>
+            </div>
+            <div class="menu-item-body">
+              <p>500ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Vinho (Chopp)</h3>
+              <span class="menu-item-price">R$ 13</span>
+            </div>
+            <div class="menu-item-body">
+              <p>360ml de vinho da casa.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Corona Long Neck</h3>
+              <span class="menu-item-price">R$ 13,90</span>
+            </div>
+            <div class="menu-item-body">
+              <p>355ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Stella Artois Long Neck</h3>
+              <span class="menu-item-price">R$ 11,90</span>
+            </div>
+            <div class="menu-item-body">
+              <p>330ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Heineken Long Neck</h3>
+              <span class="menu-item-price">R$ 13,90</span>
+            </div>
+            <div class="menu-item-body">
+              <p>330ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Skol Beats Long Neck</h3>
+              <span class="menu-item-price">R$ 16,50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>275ml.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Cidade Imperial Long Neck</h3>
+              <span class="menu-item-price">R$ 11</span>
+            </div>
+            <div class="menu-item-body">
+              <p>330ml.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Doses</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Licor 43</h3>
+              <span class="menu-item-price">R$ 22</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Dose de Licor 43, o clássico espanhol.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Licor 43 Chocolate</h3>
+              <span class="menu-item-price">R$ 28</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Licor 43 na versão chocolate.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ballena</h3>
+              <span class="menu-item-price">R$ 28</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Dose de Ballena, tequila mexicana.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Bananinha</h3>
+              <span class="menu-item-price">R$ 17</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Dose de cachaça Bananinha.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Tequila</h3>
+              <span class="menu-item-price">R$ 22</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Dose de tequila.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Don Luiz</h3>
+              <span class="menu-item-price">R$ 11</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Dose de cachaça Don Luiz.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Garrafa</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Casa Perini</h3>
+              <span class="menu-item-price">R$ 100</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de espumante Casa Perini — Ballantines, gelo de coco, morango e St Pierre.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>St Pierre</h3>
+              <span class="menu-item-price">R$ 300</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de St Pierre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DRINKS & CAIPIROSKA ── -->
+      <div class="menu-panel active" id="panel-drinks">
+        <p class="menu-category-label">Drinks da Casa</p>
+        <div class="menu-grid-3">
+          <div class="menu-item menu-item-highlight" data-item="flor-chamas">
+            <span class="highlight-badge">Queridinho</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-flor-chamas').click()">
+              <input type="file" id="upload-flor-chamas" accept="image/*" onchange="handleItemImage(this, 'flor-chamas')">
+              <span class="menu-item-img-num">01</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-flor-chamas" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Flor em Chamas</h3>
+              <span class="menu-item-price">R$ 39</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Gin, xarope de hibisco, xarope de morango, St Pierre Mint e espuma de frutas vermelhas.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight" data-item="rubi-tropical">
+            <span class="highlight-badge">Popular</span>
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-rubi-tropical').click()">
+              <input type="file" id="upload-rubi-tropical" accept="image/*" onchange="handleItemImage(this, 'rubi-tropical')">
+              <span class="menu-item-img-num">02</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-rubi-tropical" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Rubi Tropical</h3>
+              <span class="menu-item-price">R$ 40</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Gin, espumante, Red Bull de melancia, xarope de melancia, limão siciliano e espuma cítrica.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="aperol-spritz">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-aperol-spritz').click()">
+              <input type="file" id="upload-aperol-spritz" accept="image/*" onchange="handleItemImage(this, 'aperol-spritz')">
+              <span class="menu-item-img-num">03</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-aperol-spritz" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Aperol Spritz</h3>
+              <span class="menu-item-price">R$ 39</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Aperol, espumante brut, água com gás e rodela de laranja.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="gin-tropical">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-gin-tropical').click()">
+              <input type="file" id="upload-gin-tropical" accept="image/*" onchange="handleItemImage(this, 'gin-tropical')">
+              <span class="menu-item-img-num">04</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-gin-tropical" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Gin Tropical</h3>
+              <span class="menu-item-price">R$ 43</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Gin, Red Bull tropical ou melancia ou tônica e uma rodela de laranja.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="sunshine">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-sunshine').click()">
+              <input type="file" id="upload-sunshine" accept="image/*" onchange="handleItemImage(this, 'sunshine')">
+              <span class="menu-item-img-num">05</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-sunshine" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Sunshine</h3>
+              <span class="menu-item-price">R$ 43</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Ballantines Sunshine, citrus, suco de limão e Red Bull tropical.</p>
+            </div>
+          </div>
+          <div class="menu-item" data-item="caipirinha">
+            <div class="menu-item-img-area" onclick="document.getElementById('upload-caipirinha').click()">
+              <input type="file" id="upload-caipirinha" accept="image/*" onchange="handleItemImage(this, 'caipirinha')">
+              <span class="menu-item-img-num">06</span>
+              <div class="menu-item-img-placeholder">&#129380;<span>Adicionar foto</span></div>
+              <img id="img-caipirinha" src="" alt="">
+              <div class="menu-item-img-upload">Alterar foto</div>
+            </div>
+            <div class="menu-item-header">
+              <h3>Caipirinha</h3>
+              <span class="menu-item-price">R$ 33</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Cachaça, frutas da estação e açúcar. O drink mais brasileiro que existe.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Caipirinha &amp; Caipivodka</p>
+        <div class="menu-grid-2">
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Clássico</span>
+            <div class="menu-item-header">
+              <h3>Caipirinha</h3>
+              <span class="menu-item-price">R$ 33</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Cachaça, frutas da estação e açúcar. O drink mais brasileiro que existe.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Caipivodka</h3>
+              <span class="menu-item-price">R$ 33</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Vodka nacional, frutas da estação e açúcar.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Combos Vodka + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Grey Goose + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 310</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Grey Goose com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ciroc Vermelha + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 330</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Ciroc vermelha com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ciroc Azul + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 350</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Ciroc azul com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Absolut + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 315</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Absolut com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Smirnoff + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 187</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Smirnoff com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Combos Whisky + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Jack Daniels + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 330</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Jack Daniels com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Jack Daniels Sabores + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 355</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Jack Daniels com sabores, com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Red Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 286</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Red Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Black Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 418</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Black Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Gold Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 495</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Gold Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Blue Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 1.650</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Blue Label com 5 Red Bull. A experiência premium.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Royal Salute + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 715</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Royal Salute com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Green Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 1.450</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Green Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Chivas + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 363</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chivas com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Combos Gin + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Beefeater Tradicional + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 327</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater gin com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Beefeater Sabores + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 341</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater com sabores, com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Beefeater 24 + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 360</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater 24 com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Chivas XV + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 420</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chivas XV com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Absolut Elyx + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 350</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Absolut Elyx com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ballantines 10 Anos + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 270</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Ballantines 10 anos com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ballantines 8 Anos + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 230</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Ballantines 8 anos com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Buchanans + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 418</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Buchanans com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COMBOS ── -->
+      <div class="menu-panel" id="panel-combos">
+        <p class="menu-category-label">Combos Vodka + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Top</span>
+            <div class="menu-item-header">
+              <h3>Smirnoff + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 187</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Smirnoff com 5 Red Bull. O combo mais pedido.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Grey Goose + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 310</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Grey Goose com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Premium</span>
+            <div class="menu-item-header">
+              <h3>Absolut Elyx + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 350</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Absolut Elyx com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ciroc Vermelha + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 330</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Ciroc vermelha com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ciroc Azul + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 350</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Ciroc azul com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Absolut + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 315</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Absolut com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Combos Whisky + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Mais Pedido</span>
+            <div class="menu-item-header">
+              <h3>Jack Daniels + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 330</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Garrafa de Jack Daniels com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Jack Daniels Sabores + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 355</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Jack Daniels com sabores, com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Red Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 286</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Red Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Black Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 418</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Black Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ballantines 8 Anos + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 230</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Ballantines 8 anos com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Premium</span>
+            <div class="menu-item-header">
+              <h3>Ballantines 10 Anos + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 270</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Ballantines 10 anos com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Chivas + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 363</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chivas com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Chivas XV + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 420</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Chivas XV com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Buchanans + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 418</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Buchanans com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Gold Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 495</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Gold Label com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Top</span>
+            <div class="menu-item-header">
+              <h3>Blue Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 1.650</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Blue Label com 5 Red Bull. A experiência premium.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Royal Salute + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 715</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Royal Salute com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Green Label + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 1.450</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Johnnie Walker Green Label com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Combos Gin + 5 Red Bull</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Beefeater Tradicional + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 327</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater gin com 5 Red Bull.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Beefeater Sabores + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 341</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater com sabores, com 5 Red Bull. Pink, Ginger e Lemon ou BlackBerry.</p>
+            </div>
+          </div>
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Premium</span>
+            <div class="menu-item-header">
+              <h3>Beefeater 24 + 5 Red Bull</h3>
+              <span class="menu-item-price">R$ 360</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Beefeater 24 com 5 Red Bull.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TABACO & SESSIONS ── -->
+      <div class="menu-panel" id="panel-tabaco">
+        <p class="menu-category-label">Sessões de Tabaco</p>
+        <div class="menu-grid-3">
+          <div class="menu-item menu-item-highlight">
+            <span class="highlight-badge">Mais Pedido</span>
+            <div class="menu-item-header">
+              <h3>Adalya</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Adalya. Maçã Verde, Fire ou Honey.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Zomo</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Zomo.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ziggy</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Ziggy.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Magic</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Magic.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Nay</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Nay.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Onix</h3>
+              <span class="menu-item-price">R$ 50</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão de narguilé com tabaco Onix.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-category-label">Sessões Premium</p>
+        <div class="menu-grid-2">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Tangiers</h3>
+              <span class="menu-item-price">R$ 80</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão premium de narguilé com tabaco Tangiers. Para os apreciadores mais exigentes.</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Ballantines com Red Bull</h3>
+              <span class="menu-item-price">R$ 220</span>
+            </div>
+            <div class="menu-item-body">
+              <p>Sessão especial com Ballantines e Red Bull. Gin, cítrus, xarope de morango e espuma de amora.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-ctas">
+        <a href="https://wa.me/5521966203284?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20On%20Fire%20Lounge." class="btn-whatsapp">Reservar Lounge</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIENTE -->
+  <section class="ambiente" id="ambiente">
+    <div class="ambiente-grid">
+      <div class="ambiente-img reveal" onclick="document.getElementById('upload-ambiente').click()" style="cursor: pointer;">
+        <input type="file" id="upload-ambiente" accept="image/*" style="display:none" onchange="handleAmbienteImage(this)">
+        <div id="ambiente-placeholder" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--gray);">
+          <img src="espaco2.jpg" alt="Drinks Autorais" style="width: 100%; height: 1000px; object-fit: cover;">
+          
+        </div>
+        <img id="ambiente-display" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 1;">
+      </div>
+      <div class="ambiente-content reveal" style="transition-delay:0.15s">
+        <img src="espaco.jpg" alt="Drinks Autorais" style="width: 100%; height: 140px; object-fit: cover;">
+        <h2 class="font-display">Feito Para<br><span class="text-gradient">Você Se Sentir</span></h2>
+        <p>
+          A On Fire Lounge nasceu da vontade de criar o point onde a noite começa cedo e termina tarde. Drinks, combos imbatíveis, sessões de tabaco e a melhor trilha sonora do Rio.
+        </p>
+        <p>
+          Localizada em Cachambi, a On Fire Lounge é onde quem busca uma noite diferente encontra. Música ao vivo, drinks autorais e sessões que viraram tradição entre o público que entende.
+        </p>
+        <div class="ambiente-features">
+          <div class="ambiente-feat">
+            <div class="ambiente-feat-icon">&#127864;</div>
+            <span>Drinks Autorais</span>
+          </div>
+          <div class="ambiente-feat">
+            <div class="ambiente-feat-icon">&#127870;</div>
+            <span>Combos Poderosos</span>
+          </div>
+          <div class="ambiente-feat">
+            <div class="ambiente-feat-icon">&#128142;</div>
+            <span>Sessões de Tabaco</span>
+          </div>
+          <div class="ambiente-feat">
+            <div class="ambiente-feat-icon">&#127911;</div>
+            <span>Música ao Vivo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Depoimentos</span>
+        <h2 class="font-display">Quem Vem, <span class="text-gradient">Não Vai Embora</span></h2>
+        <p>Avaliações reais de quem viveu uma noite na On Fire.</p>
+      </div>
+      <div class="depoimentos-grid">
+        <div class="depoimento-card reveal">
+          <div class="depoimento-stars">★★★★★</div>
+          <div class="depoimento-quote">"</div>
+          <p class="depoimento-text">O combo de Smirnoff com Red Bull é imbatível. Preço justo e a noite dura até amanhecer. Voltei três vezes esse mês.</p>
+          <div class="depoimento-author">
+            <div class="depoimento-avatar">L</div>
+            <div>
+              <div class="depoimento-name">Larissa M.</div>
+              <div class="depoimento-role">Cliente fiel</div>
+            </div>
+          </div>
+        </div>
+        <div class="depoimento-card reveal" style="transition-delay:0.1s">
+          <div class="depoimento-stars">★★★★★</div>
+          <div class="depoimento-quote">"</div>
+          <p class="depoimento-text">As sessões de narguile com a música ao vivo são perfeitas. Ambiente maneiro, atendimento de primeira. Point certo do Cachambi.</p>
+          <div class="depoimento-author">
+            <div class="depoimento-avatar">R</div>
+            <div>
+              <div class="depoimento-name">Rafael S.</div>
+              <div class="depoimento-role">Frequentador assíduo</div>
+            </div>
+          </div>
+        </div>
+        <div class="depoimento-card reveal" style="transition-delay:0.2s">
+          <div class="depoimento-stars">★★★★★</div>
+          <div class="depoimento-quote">"</div>
+          <p class="depoimento-text">Flor em Chamas virou meu drink favorito. Drinks criativos, sessão de Tangiers e DJ bom. Não tem igual no Rio.</p>
+          <div class="depoimento-author">
+            <div class="depoimento-avatar">C</div>
+            <div>
+              <div class="depoimento-name">Camila A.</div>
+              <div class="depoimento-role">Cliente VIP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="reveal">Chama no <span class="text-gradient">WhatsApp</span></h2>
+      <p class="reveal" style="transition-delay:0.1s">Faça sua reserva pelo WhatsApp. É rápido e fácil.</p>
+      <div class="cta-banner-btns reveal" style="transition-delay:0.2s">
+        <a href="https://wa.me/5521966203284?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20On%20Fire%20Lounge." target="_blank" class="btn-whatsapp">
+          Reservar Lounge
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram">
+    <div class="container reveal">
+      <span class="eyebrow" style="margin-bottom: 12px; display: block;">Siga-nos</span>
+      <h2 class="font-display">@onfirelounge_</h2>
+      <p>Acompanhe nossas noites, pratos e eventos em tempo real.</p>
+      <a href="https://www.instagram.com/onfirelounge_/" target="_blank" class="insta-link">
+        <span>&#64;</span> Seguir no Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">On <span class="fire">Fire</span> Lounge</a>
+          <p>O lugar onde a noite fica boa de verdade. Petiscos generosos, hambúrgueres artesanais, drinks e muito mais. Point no Cachambi, Rio de Janeiro.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#ambiente">Ambiente</a></li>
+            <li><a href="https://wa.me/5521966203284?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20On%20Fire%20Lounge.">Reservas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Horários</h4>
+          <ul>
+            <li><a href="#">Ter–Qui: 19h – 00h</a></li>
+            <li><a href="#">Sex–Sáb: 19h – 02h</a></li>
+            <li><a href="#">Dom: 18h – 00h</a></li>
+            <li><a href="#">Seg: Fechado</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5521966203284" target="_blank">WhatsApp: (21) 96620-3284</a></li>
+            <li><a href="#">R. Honório, 1201 — Cachambi, RJ</a></li>
+            <li><a href="https://www.instagram.com/onfirelounge_/" target="_blank">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 On Fire Lounge. Todos os direitos reservados.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/onfirelounge_/" target="_blank" aria-label="Instagram">&#64;</a>
+          <a href="https://wa.me/5521966203284" target="_blank" aria-label="WhatsApp">&#128242;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // ── Embers + Smoke Canvas ──
+    (function() {
+      const canvas = document.getElementById('embers-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, embers = [], smoke = [], fireworks = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+
+      function createEmber() {
+        return {
+          x: Math.random() * w,
+          y: h + Math.random() * 20,
+          r: Math.random() * 2 + 0.5,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -(Math.random() * 0.8 + 0.3),
+          alpha: Math.random() * 0.4 + 0.1,
+          color: Math.random() > 0.5 ? '#ffffff' : '#cccccc'
+        };
+      }
+
+      function createSmoke() {
+        return {
+          x: Math.random() * w,
+          y: h + Math.random() * 50,
+          r: Math.random() * 60 + 30,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: -(Math.random() * 0.3 + 0.1),
+          alpha: Math.random() * 0.05 + 0.01,
+          color: '80, 80, 80'
+        };
+      }
+
+      function createFirework() {
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h * 0.6 + h * 0.1,
+          r: 0,
+          vy: -(Math.random() * 3 + 2),
+          alpha: 1,
+          particles: [],
+          phase: 'rise'
+        };
+      }
+
+      function explodeFirework(fw) {
+        const count = 60 + Math.floor(Math.random() * 40);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 / count) * i + Math.random() * 0.2;
+          const speed = Math.random() * 4 + 2;
+          fw.particles.push({
+            x: fw.x,
+            y: fw.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: Math.random() * 2 + 1,
+            alpha: 1,
+            color: Math.random() > 0.3 ? '#ffffff' : (Math.random() > 0.5 ? '#aaaaaa' : '#888888')
+          });
+        }
+        fw.phase = 'explode';
+      }
+
+      function init() {
+        resize();
+        embers = Array.from({ length: 25 }, createEmber);
+        smoke = Array.from({ length: 12 }, createSmoke);
+        fireworks = Array.from({ length: 3 }, createFirework);
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw smoke
+        smoke.forEach((s, i) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= 0.0002;
+          s.r += 0.2;
+          if (s.alpha <= 0 || s.y < -100) { smoke[i] = createSmoke(); }
+          const gradient = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+          gradient.addColorStop(0, `rgba(${s.color}, ${s.alpha})`);
+          gradient.addColorStop(1, `rgba(${s.color}, 0)`);
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Draw fireworks
+        fireworks.forEach((fw, i) => {
+          if (fw.phase === 'rise') {
+            fw.x += fw.vx || 0;
+            fw.y += fw.vy;
+            fw.vy += 0.05;
+            ctx.globalAlpha = 0.8;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(fw.x, fw.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+            if (fw.vy >= 0) {
+              explodeFirework(fw);
+            }
+          } else {
+            fw.particles.forEach((p, pi) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.05;
+              p.vx *= 0.98;
+              p.alpha -= 0.015;
+              if (p.alpha <= 0) {
+                fw.particles.splice(pi, 1);
+                return;
+              }
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            if (fw.particles.length === 0) {
+              fireworks[i] = createFirework();
+            }
+          }
+        });
+
+        // Draw embers
+        embers.forEach((e, i) => {
+          e.x += e.vx;
+          e.y += e.vy;
+          e.alpha -= 0.003;
+          if (e.alpha <= 0 || e.y < -20) { embers[i] = createEmber(); }
+          ctx.globalAlpha = e.alpha;
+          ctx.fillStyle = e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      init();
+      draw();
+      window.addEventListener('resize', resize);
+    })();
+
+    // ── Header Scroll ──
+    (function() {
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+      });
+    })();
+
+    // ── Mobile Nav ──
+    (function() {
+      const toggle = document.getElementById('mobile-toggle');
+      const body = document.body;
+      toggle.addEventListener('click', () => body.classList.toggle('nav-open'));
+      document.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('click', () => body.classList.remove('nav-open'));
+      });
+    })();
+
+    // ── Scroll Reveal ──
+    (function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+    // ── Menu Tabs ──
+    (function() {
+      const tabs = document.querySelectorAll('.menu-tab');
+      const panels = document.querySelectorAll('.menu-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const target = tab.dataset.tab;
+          panels.forEach(p => {
+            p.classList.remove('active');
+            if (p.id === 'panel-' + target) p.classList.add('active');
+          });
+          // Re-trigger reveal for new panel items
+          document.querySelectorAll('#panel-' + target + ' .reveal').forEach(el => {
+            el.classList.add('visible');
+          });
+          // Scroll to tabs if needed
+          const tabsEl = document.getElementById('menu-tabs');
+          if (tabsEl.getBoundingClientRect().top < 0) {
+            tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+
+    // ── Form Submit ──
+    (function() {
+      const form = document.getElementById('reserva-form');
+      const success = document.getElementById('form-success');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const nome = data.get('nome');
+        const telefone = data.get('telefone');
+        const dataRes = data.get('data');
+        const horario = data.get('horario');
+        const pessoas = data.get('pessoas');
+        const observacoes = data.get('observacoes');
+        const msg = encodeURIComponent(
+          `Olá! Gostaria de fazer uma reserva na On Fire Lounge.\n\n` +
+          `Nome: ${nome}\n` +
+          `Telefone: ${telefone}\n` +
+          `Data: ${dataRes}\n` +
+          `Horário: ${horario}\n` +
+          `Pessoas: ${pessoas}\n` +
+          `Observações: ${observacoes || 'Nenhuma'}`
+        );
+        form.style.display = 'none';
+        document.querySelector('.reservas-form .subtitle').style.display = 'none';
+        success.classList.add('show');
+        setTimeout(() => {
+          window.open(`https://wa.me/5521966203284?text=${msg}`, '_blank');
+        }, 1500);
+      });
+    })();
+
+    // ── Set min date to today ──
+    (function() {
+      const dateInput = document.getElementById('data');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+    })();
+
+    // ── Logo Upload ──
+    function handleLogoUpload(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById('header-logo-img');
+          const placeholder = document.getElementById('logo-placeholder');
+          img.src = e.target.result;
+          placeholder.classList.add('has-logo');
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ── Menu Item Image Upload ──
+    function handleItemImage(input, itemId) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgArea = input.closest('.menu-item-img-area');
+          const img = document.getElementById('img-' + itemId);
+          img.src = e.target.result;
+          imgArea.classList.add('has-image');
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ── Hero Image Upload ──
+    function handleHeroImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const placeholder = document.getElementById('hero-placeholder');
+          const img = document.getElementById('hero-display-img');
+          img.src = e.target.result;
+          img.style.display = 'block';
+          placeholder.style.display = 'none';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ── Exp Card Image Upload ──
+    function handleExpImage(input, expId) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgArea = input.closest('.exp-card-img');
+          const img = document.getElementById('img-' + expId);
+          img.src = e.target.result;
+          imgArea.classList.add('has-image');
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ── Ambiente Image Upload ──
+    function handleAmbienteImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const placeholder = document.getElementById('ambiente-placeholder');
+          const img = document.getElementById('ambiente-display');
+          img.src = e.target.result;
+          img.style.display = 'block';
+          placeholder.style.display = 'none';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+</body>
+</html>
